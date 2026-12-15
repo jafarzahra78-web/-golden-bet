@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOLDEN SLOTS</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#080b09;color:white;
+font-family:Arial,sans-serif;text-align:center;
+}
+header{
+padding:18px;background:#111713;
+border-bottom:1px solid #b99539;
+color:#edc75e;font-size:23px;font-weight:bold;
+}
+.game{
+max-width:500px;margin:20px auto;padding:15px;
+}
+.subtitle{color:#d8b65b;margin:15px}
+.panel{
+background:linear-gradient(145deg,#17241a,#090e0b);
+border:1px solid #a98735;
+border-radius:16px;padding:18px;
+}
+.balance{
+display:flex;justify-content:space-between;
+color:#f4d276;margin-bottom:15px;
+}
+.slots{
+display:grid;grid-template-columns:repeat(5,1fr);
+gap:5px;background:#b58a32;
+padding:7px;border-radius:12px;
+}
+.reel{
+height:105px;background:#f8edcf;
+border-radius:7px;color:#17130a;
+display:flex;align-items:center;
+justify-content:center;font-size:36px;
+flex-direction:column;
+}
+.reel small{font-size:10px;color:#72531b}
+button{
+border:0;border-radius:9px;padding:13px;
+font-weight:bold;cursor:pointer;
+}
+.spin{
+background:linear-gradient(90deg,#bd8d28,#ffe18a);
+color:#201500;width:100%;margin-top:17px;
+font-size:19px;
+}
+.controls{
+display:flex;justify-content:center;
+align-items:center;gap:15px;margin-top:18px;
+}
+.controls button{
+background:#342817;color:#ffda79;
+}
+#bet{color:#ffdc81;font-size:20px}
+.result{
+min-height:45px;padding:12px;color:#f5d477;
+}
+.paytable{
+margin-top:20px;background:#121914;
+border:1px solid #4d4427;
+border-radius:12px;padding:15px;
+}
+.paytable p{color:#d9bd70;font-size:14px}
+.tree{color:#48b66c}
+</style>
+</head>
+
+<body>
+
+<header>🌳 GOLDEN SLOTS</header>
+
+<div class="game">
+<div class="subtitle">THE GOLDEN TREE</div>
+
+<div class="panel">
+
+<div class="balance">
+<span>الرصيد التجريبي</span>
+<span id="balance">1000</span>
+</div>
+
+<div class="slots" id="slots"></div>
+
+<div class="controls">
+<button onclick="changeBet(-1)">−</button>
+<span id="bet">5</span>
+<button onclick="changeBet(1)">+</button>
+</div>
+
+<button class="spin" id="spin" onclick="play()">▶ دوران</button>
+
+<div class="result" id="result">حظاً سعيداً!</div>
+
+</div>
+
+<div class="paytable">
+<h3>🌳 رموز الشجرة</h3>
+<p>🌳 Wild — تكمل الفواكه المتطابقة</p>
+<p>🌳 X2 — مضاعف ×2</p>
+<p>🌳 X3 — مضاعف ×3</p>
+<p>🌳 X5 — مضاعف ×5</p>
+<p>🌳 X7 — مضاعف ×7</p>
+<p>🌳 X10 — مضاعف ×10</p>
+<p>🍒 🍋 🍊 🍇 🍉 رموز الفواكه</p>
+</div>
+
+</div>
+
+<script>
+const symbols = [
+{icon:"🍒",name:"كرز"},
+{icon:"🍋",name:"ليمون"},
+{icon:"🍊",name:"برتقال"},
+{icon:"🍇",name:"عنب"},
+{icon:"🍉",name:"بطيخ"},
+{icon:"🌳",name:"Wild",wild:true}
+];
+
+const multipliers=[
+{value:2,weight:55},
+{value:3,weight:27},
+{value:5,weight:12},
+{value:7,weight:5},
+{value:10,weight:1}
+];
+
+let balance=1000;
+let bet=5;
+let busy=false;
+
+const slots=document.getElementById("slots");
+
+function randomSymbol(){
+return symbols[Math.floor(Math.random()*symbols.length)];
+}
+
+function createReels(){
+slots.innerHTML="";
+for(let i=0;i<5;i++){
+let r=document.createElement("div");
+r.className="reel";
+r.innerHTML="❔";
+slots.appendChild(r);
+}
+}
+
+function changeBet(direction){
+if(busy)return;
+bet=Math.max(1,Math.min(100,bet+direction*5));
+document.getElementById("bet").textContent=bet;
+}
+
+function randomMultiplier(){
+let total=multipliers.reduce((a,b)=>a+b.weight,0);
+let n=Math.random()*total;
+for(let m of multipliers){
+n-=m.weight;
+if(n<=0)return m.value;
+}
+return 2;
+}
+
+function calculateWin(reels){
+let total=0;
+
+for(let start=0;start<3;start++){
+let first=reels[start];
+if(first.wild)continue;
+
+let count=0;
+let trees=0;
+
+for(let i=start;i<5;i++){
+if(reels[i].name===first.name){
+count++;
+}else if(reels[i].wild){
+count++;
+trees++;
+}else break;
+}
+
+if(count>=3){
+let base=bet*(count===3?1:count===4?3:8);
+let multiplier=trees?randomMultiplier():1;
+total+=base*multiplier;
+}
+}
+return total;
+}
+
+function play(){
+if(busy)return;
+
+if(balance<bet){
+document.getElementById("result").textContent="رصيدك التجريبي غير كافٍ";
+return;
+}
+
+busy=true;
+balance-=bet;
+updateBalance();
+
+let cells=[...slots.children];
+let finalResults=Array.from({length:5},randomSymbol);
+
+let ticks=0;
+let animation=setInterval(()=>{
+cells.forEach(cell=>{
+let s=randomSymbol();
+cell.innerHTML=s.icon;
+});
+ticks++;
+if(ticks>=12){
+clearInterval(animation);
+
+cells.forEach((cell,i)=>{
+let s=finalResults[i];
+cell.innerHTML=s.icon+
+(s.wild?"<small>WILD</small>":"");
+});
+
+let win=calculateWin(finalResults);
+balance+=win;
+updateBalance();
+
+document.getElementById("result").textContent=
+win>0?"مبروك! ربحت "+win+" نقطة تجريبية":"جولة جديدة، حظاً أوفر!";
+
+busy=false;
+}
+},100);
+}
+
+function updateBalance(){
+document.getElementById("balance").textContent=balance;
+}
+
+createReels();
+</script>
+
+</body>
+</html>
