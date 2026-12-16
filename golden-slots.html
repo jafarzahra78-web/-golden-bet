@@ -2,351 +2,421 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#18002f">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GOLDEN BET | GOLDEN GROVE X1000</title>
+
 <style>
-:root{--gold:#ffd65a;--gold2:#ffb51b;--purple:#30005d;--deep:#100020;--pink:#ff4de1;--white:#fff8df}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 20%,#6a12b8 0,#31005f 36%,#140025 76%,#090014 100%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#ffe58c 1px,transparent 1px),radial-gradient(#e9aaff 1px,transparent 1px);background-size:61px 61px,97px 97px;background-position:0 0,28px 42px}
-.app{width:min(100%,520px);margin:auto;padding:12px 12px 24px;position:relative}
-.topbar{height:60px;display:grid;grid-template-columns:58px 1fr 58px;align-items:center;gap:8px;margin-bottom:8px}
-.brand{height:54px;border:2px solid var(--gold);border-radius:18px;background:linear-gradient(180deg,#4b087e,#18002f);box-shadow:0 0 16px #f7bd4c88,inset 0 0 12px #f4c95c55;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:1000;font-size:clamp(17px,5vw,25px);letter-spacing:1px;text-shadow:0 2px 0 #7a3000,0 0 10px #ffc94a}
-.iconbtn{height:54px;border:2px solid var(--gold);border-radius:16px;background:linear-gradient(#570c91,#21003e);color:var(--gold);font-size:27px;box-shadow:0 0 12px #d84fff55}
-.hero{text-align:center;position:relative;padding:4px 0 8px}
-.tree{font-size:55px;line-height:1.05;filter:drop-shadow(0 0 12px #ffc72f)}
-h1{margin:0 auto 2px;font-family:Georgia,serif;font-size:clamp(27px,8vw,43px);line-height:1.1;font-weight:1000;color:#ffe17a;letter-spacing:-1px;text-shadow:0 3px 0 #8e3b00,0 0 12px #ffae00,0 0 22px #ed43ff}
-.subtitle{display:inline-block;margin-top:3px;padding:3px 28px;border:2px solid #ffc943;border-radius:30px;background:linear-gradient(90deg,#32005c,#7b0aa6,#32005c);font-size:clamp(25px,7vw,37px);font-weight:1000;color:#ffd65a;text-shadow:0 3px 0 #7c2800}
-.jackpots{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0 10px}
-.jackpot{min-width:0;border:2px solid #e8ad35;border-radius:24px;padding:8px 2px;background:linear-gradient(180deg,#290044,#10001f);box-shadow:0 0 9px #f4b52d66,inset 0 0 8px #b54bff55;text-align:center;font-size:clamp(10px,2.8vw,14px);font-weight:900;white-space:nowrap}
-.jackpot b{display:block;color:#ffe17a;font-size:clamp(13px,3.4vw,17px)}
-.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px;border:3px solid #e9b33f;border-radius:19px;background:linear-gradient(145deg,#160027,#41006c,#170027);box-shadow:0 0 18px #e8a52c88,inset 0 0 15px #f5bfff55}
-.reel{display:grid;grid-template-rows:repeat(3,1fr);gap:4px;min-width:0;overflow:hidden;border:2px solid #dca335;border-radius:12px;background:linear-gradient(180deg,#21003b,#39005c,#1b0031);padding:3px}
-.symbol{height:clamp(76px,22vw,104px);display:flex;align-items:center;justify-content:center;font-size:clamp(39px,11vw,59px);filter:drop-shadow(0 3px 3px #000);text-shadow:0 0 9px #fff5;user-select:none}
-.symbol.wild{font-size:clamp(42px,12vw,64px);filter:drop-shadow(0 0 8px #ffc52c)}
-.reel.spinning .symbol{animation:blurspin .12s linear infinite}
-@keyframes blurspin{0%{transform:translateY(-8px);filter:blur(2px)}100%{transform:translateY(8px);filter:blur(3px)}}
-.winbar{margin:9px auto 10px;width:86%;padding:8px 10px;border:2px solid #f2bf46;border-radius:18px;background:linear-gradient(90deg,#18002c,#3c0060,#18002c);box-shadow:0 0 10px #ffc34c66;text-align:center;font-weight:900;color:#ffe17a}
-.winbar strong{font-size:20px;color:#fff4ca;margin-right:8px}
-.section-label{text-align:center;color:#ffdf72;font-weight:900;font-size:17px;margin:9px 0 7px;text-shadow:0 0 8px #ffb82c}
-.bets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.bet{border:2px solid #dba53b;border-radius:18px;padding:11px 2px;background:linear-gradient(180deg,#560c87,#240044);color:#fff3d2;font-size:18px;font-weight:1000;box-shadow:0 3px 0 #6e3200,inset 0 0 8px #e5a5ff55}
-.bet.active{background:linear-gradient(180deg,#fff0a3,#f3a900);color:#32104b;box-shadow:0 0 15px #ffdc61,0 3px 0 #9c5400}
-.controls{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:center;margin-top:12px}
-.sidecontrols{display:flex;flex-direction:column;gap:9px;align-items:stretch}
-.smallbtn{min-height:53px;border:2px solid #e6b342;border-radius:18px;background:linear-gradient(180deg,#5b0d91,#240044);color:#ffe8a6;font-weight:900;font-size:15px;box-shadow:0 0 10px #d65bff55}
-.spin{width:min(100%,174px);aspect-ratio:1;border:5px solid #f7d15a;border-radius:50%;background:radial-gradient(circle at 35% 25%,#8d21d1,#39005e 58%,#160024);box-shadow:0 0 0 5px #4c087b,0 0 22px #ffca36,inset 0 0 18px #ffdb70;display:flex;align-items:center;justify-content:center;color:#ffd84d;font-size:clamp(62px,17vw,88px);text-shadow:0 0 12px #ffb300;line-height:1}
-.spin:disabled{opacity:.55}
-.spin-label{text-align:center;color:#ffe17a;font-size:12px;font-weight:900;margin-top:9px}
-.status{margin-top:13px;border:2px solid #e7b13d;border-radius:20px;background:linear-gradient(90deg,#160026,#39005a,#160026);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:900;box-shadow:0 0 12px #dca53b66}
-.balance{color:#ffe27c;font-size:14px}
-.note{text-align:center;color:#d7b6ec;font-size:11px;margin:10px 0 0}
-.message{min-height:23px;text-align:center;color:#ffdf72;font-weight:900;margin-top:7px}
-@media(min-width:420px){.symbol{height:104px}.app{padding-top:16px}}
+body{
+ margin:0;
+ background:radial-gradient(circle at top,#38205e,#10091d 75%);
+ color:#fff;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ min-height:100vh;
+ padding:12px;
+}
+.app{max-width:480px;margin:auto}
+.header{
+ border:1px solid #c99b42;
+ border-radius:16px;
+ padding:14px;
+ background:linear-gradient(135deg,#24143d,#10091d);
+ box-shadow:0 0 20px #c99b4244;
+}
+.logo{
+ color:#f6d477;
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:2px;
+ text-shadow:0 0 12px #d59c37;
+}
+.subtitle{color:#e8c77d;font-size:13px;margin-top:7px}
+.game-title{
+ margin:20px 0 12px;
+ color:#f7d77e;
+ font-size:23px;
+ font-weight:bold;
+}
+.balance{
+ background:#211536;
+ border:1px solid #b98a38;
+ border-radius:12px;
+ padding:12px;
+ margin:12px 0;
+ color:#f5d477;
+ font-size:19px;
+}
+.slot-frame{
+ background:linear-gradient(145deg,#d9ad55,#70451b,#f5d77d);
+ padding:7px;
+ border-radius:17px;
+ box-shadow:0 0 25px #e4b74c55;
+}
+.reels{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:5px;
+ background:#180e27;
+ padding:7px;
+ border-radius:12px;
+ overflow:hidden;
+}
+.reel{
+ height:86px;
+ background:linear-gradient(#fff7df,#e9d8a8);
+ border-radius:8px;
+ overflow:hidden;
+ position:relative;
+ border:2px solid #b88a3d;
+}
+.symbol{
+ height:86px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:39px;
+ text-shadow:0 2px 3px #0003;
+}
+.reel.spinning .symbol{
+ animation:reelMove .12s linear infinite;
+}
+@keyframes reelMove{
+ 0%{transform:translateY(-13px);filter:blur(1px)}
+ 100%{transform:translateY(13px);filter:blur(1px)}
+}
+.controls{
+ background:#211536;
+ border:1px solid #9c7435;
+ border-radius:15px;
+ padding:13px;
+ margin-top:15px;
+}
+.label{color:#e9ca82;margin-bottom:9px}
+.bet-buttons{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:7px;
+}
+button{
+ border:1px solid #d5ad59;
+ border-radius:9px;
+ padding:11px 5px;
+ font-weight:bold;
+ cursor:pointer;
+ color:#fff;
+ background:linear-gradient(145deg,#54347b,#28183d);
+}
+button.active{
+ background:linear-gradient(145deg,#f3d17a,#a66a20);
+ color:#24152f;
+}
+.spin{
+ width:100%;
+ margin-top:14px;
+ padding:16px;
+ font-size:21px;
+ color:#28152e;
+ background:linear-gradient(135deg,#ffe69a,#bd852d);
+ border:2px solid #ffe6a0;
+ border-radius:13px;
+ box-shadow:0 0 16px #e8b94b66;
+}
+.message{
+ min-height:35px;
+ color:#f6d477;
+ font-size:18px;
+ margin-top:12px;
+ font-weight:bold;
+}
+.options{
+ display:flex;
+ gap:8px;
+ margin-top:10px;
+}
+.options button{flex:1}
+.note{font-size:11px;color:#b9a9c9;margin:15px 0}
+.win{animation:winGlow .7s ease-in-out 3}
+@keyframes winGlow{
+ 50%{box-shadow:0 0 35px #ffe16b}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
- <div class="topbar">
-  <button class="iconbtn" aria-label="القائمة" onclick="showInfo()">☰</button>
-  <div class="brand">♛ GOLDEN BET ♛</div>
-  <button class="iconbtn" aria-label="الألعاب" onclick="showInfo()">▦</button>
+
+ <div class="header">
+  <div class="logo">✦ GOLDEN BET ✦</div>
+  <div class="subtitle">عالم الترفيه والنقاط الافتراضية</div>
  </div>
- <header class="hero">
-  <div class="tree">🌳</div>
-  <h1>GOLDEN GROVE</h1>
-  <div class="subtitle">✦ X1000 ✦</div>
- </header>
- <div class="jackpots">
-  <div class="jackpot">⭐<b>500,000</b></div>
-  <div class="jackpot">💎<b>100,000</b></div>
-  <div class="jackpot">🔮<b>50,000</b></div>
-  <div class="jackpot">🔔<b>25,000</b></div>
+
+ <div class="game-title">🌳 GOLDEN GROVE X1000 🌳</div>
+
+ <div class="balance">
+  رصيدك: <span id="balance">1000</span> نقطة
  </div>
- <main>
-  <div class="reels" id="reels" aria-label="بكرات اللعبة"></div>
-  <div class="winbar">آخر نتيجة <strong id="lastWin">0.00</strong> نقطة</div>
-  <div class="section-label">قيمة الرهان — نقاط افتراضية</div>
-  <div class="bets" id="bets"></div>
-    <div class="controls">
-   <div class="sidecontrols">
-    <button class="smallbtn" onclick="dailyBonus()">🎁 مكافأة يومية</button>
-    <button class="smallbtn" onclick="toggleAuto()" id="autoBtn">⟳ تلقائي</button>
-   </div>
-   <div>
-    <button class="spin" id="spin" onclick="spin()">⟳</button>
-    <div class="spin-label">اضغط للدوران</div>
-   </div>
-   <div class="sidecontrols">
-    <button class="smallbtn" onclick="toggleSpeed()" id="speedBtn">⚡ سرعة عادية</button>
-    <button class="smallbtn" onclick="toggleSound()" id="soundBtn">🔊 الصوت تشغيل</button>
-   </div>
+
+ <div class="slot-frame">
+  <div class="reels" id="reels">
+   <div class="reel"><div class="symbol">🍒</div></div>
+   <div class="reel"><div class="symbol">🍋</div></div>
+   <div class="reel"><div class="symbol">🍇</div></div>
+   <div class="reel"><div class="symbol">🍊</div></div>
+   <div class="reel"><div class="symbol">🍉</div></div>
+
+   <div class="reel"><div class="symbol">🍇</div></div>
+   <div class="reel"><div class="symbol">🌳</div></div>
+   <div class="reel"><div class="symbol">🍒</div></div>
+   <div class="reel"><div class="symbol">🍋</div></div>
+   <div class="reel"><div class="symbol">🍇</div></div>
+
+   <div class="reel"><div class="symbol">🍊</div></div>
+   <div class="reel"><div class="symbol">🍉</div></div>
+   <div class="reel"><div class="symbol">🍒</div></div>
+   <div class="reel"><div class="symbol">🌳</div></div>
+   <div class="reel"><div class="symbol">🍋</div></div>
   </div>
+ </div>
+
+ <div class="controls">
+  <div class="label">اختَر قيمة الرهان</div>
+  <div class="bet-buttons">
+   <button class="active" data-bet="3">3</button>
+   <button data-bet="6">6</button>
+   <button data-bet="10">10</button>
+   <button data-bet="15">15</button>
+   <button data-bet="30">30</button>
+   <button data-bet="60">60</button>
+   <button data-bet="100">100</button>
+   <button data-bet="150">150</button>
+  </div>
+
+  <button class="spin" id="spin">▶ ابدأ الدوران</button>
+
   <div class="message" id="message">حظاً سعيداً!</div>
-  <div class="status">
-   <span id="clock">--:--</span>
-   <span>⭐ رصيدك: <span class="balance" id="balance">1,000</span> نقطة</span>
-   <button class="smallbtn" style="min-height:32px;padding:2px 9px" onclick="showInfo()">☰</button>
+
+  <div class="options">
+   <button id="soundBtn">🔊 الصوت</button>
+   <button id="speedBtn">⚡ السرعة: عادية</button>
   </div>
-  <p class="note">هذه لعبة ترفيهية بنقاط افتراضية فقط — لا إيداع ولا سحب ولا قيمة نقدية للنقاط.</p>
- </main>
-</div>
+ </div>
 
-<script>
-const symbols=[
- {id:'grape',icon:'🍇',pay:8},
- {id:'melon',icon:'🍉',pay:7},
- {id:'orange',icon:'🍊',pay:6},
- {id:'cherry',icon:'🍒',pay:5},
- {id:'bell',icon:'🔔',pay:4},
- {id:'plum',icon:'🍑',pay:3},
- {id:'wild',icon:'🌳',pay:0}
-];
+ <div class="note">
+  لعبة ترفيهية بنقاط افتراضية فقط — لا إيداع ولا سحب ولا قيمة نقدية.
+ </div>
+ <script>
+const symbols = ["🍒","🍋","🍇","🍊","🍉","🌳","💎","⭐"];
+const reels = [...document.querySelectorAll(".reel")];
+const balanceEl = document.getElementById("balance");
+const message = document.getElementById("message");
+const spinBtn = document.getElementById("spin");
 
-const betValues=[3,6,10,15,30,60,100,150];
+let balance = 1000;
+let bet = 3;
+let spinning = false;
+let soundOn = true;
+let speed = 1;
 
-let balance=1000;
-let bet=15;
-let busy=false;
-let fast=false;
-let sound=true;
-let auto=false;
-let autoTimer=null;
+document.querySelectorAll("[data-bet]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  if(spinning)return;
+  bet = Number(btn.dataset.bet);
+  document.querySelectorAll("[data-bet]").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+ });
+});
 
-const reels=document.getElementById('reels');
-const bets=document.getElementById('bets');
-
-function pick(){
- return symbols[Math.floor(Math.random()*6)];
+function updateBalance(){
+ balanceEl.textContent = balance;
 }
 
-function renderReels(){
- reels.innerHTML='';
+function randomSymbol(){
+ return symbols[Math.floor(Math.random()*symbols.length)];
+}
 
- for(let c=0;c<5;c++){
-  const reel=document.createElement('div');
-  reel.className='reel';
-  reel.id='reel'+c;
+function setReel(reel,symbol){
+ reel.innerHTML = '<div class="symbol">'+symbol+'</div>';
+}
 
-  for(let r=0;r<3;r++){
-   const s=pick();
-   const cell=document.createElement('div');
-   cell.className='symbol';
-   cell.textContent=s.icon;
-   cell.dataset.symbol=s.id;
-   reel.appendChild(cell);
+function randomGrid(){
+ return Array.from({length:15},()=>randomSymbol());
+}
+
+function showGrid(grid){
+ reels.forEach((reel,i)=>setReel(reel,grid[i]));
+}
+
+document.getElementById("soundBtn").onclick=()=>{
+ soundOn=!soundOn;
+ document.getElementById("soundBtn").textContent=
+ soundOn?"🔊 الصوت":"🔇 الصوت";
+};
+
+document.getElementById("speedBtn").onclick=()=>{
+ speed=speed===1?0.65:speed===0.65?1.4:1;
+ document.getElementById("speedBtn").textContent=
+ speed===1?"⚡ السرعة: عادية":
+ speed===0.65?"⚡ السرعة: سريعة":"⚡ السرعة: بطيئة";
+};
+
+function sleep(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
+}
+</script>
+<script>
+let audioContext=null;
+
+function audio(){
+ if(!soundOn)return null;
+ try{
+  if(!audioContext){
+   audioContext=new (window.AudioContext||window.webkitAudioContext)();
   }
+  if(audioContext.state==="suspended")audioContext.resume();
+  return audioContext;
+ }catch(e){return null}
+}
 
-  reels.appendChild(reel);
+function tone(freq,duration,type="sine",volume=0.05){
+ const ctx=audio();
+ if(!ctx)return;
+ const osc=ctx.createOscillator();
+ const gain=ctx.createGain();
+ osc.type=type;
+ osc.frequency.setValueAtTime(freq,ctx.currentTime);
+ gain.gain.setValueAtTime(volume,ctx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+duration);
+ osc.connect(gain);
+ gain.connect(ctx.destination);
+ osc.start();
+ osc.stop(ctx.currentTime+duration);
+}
+
+function spinSound(){
+ tone(110,0.2,"sawtooth",0.025);
+}
+
+function stopSound(){
+ tone(650,0.12,"triangle",0.06);
+}
+
+function winSound(big){
+ if(big){
+  [523,659,784,1046,1318].forEach((f,i)=>{
+   setTimeout(()=>tone(f,0.45,"sine",0.07),i*160);
+  });
+ }else{
+  [523,659,784].forEach((f,i)=>{
+   setTimeout(()=>tone(f,0.3,"triangle",0.06),i*130);
+  });
  }
 }
 
-function renderBets(){
- bets.innerHTML='';
+async function animateReel(reel,finalSymbol,index){
+ const duration=(1500+index*450)*speed;
+ const start=Date.now();
+ reel.classList.add("spinning");
 
- betValues.forEach(v=>{
-  const b=document.createElement('button');
-  b.className='bet'+(v===bet?' active':'');
-  b.textContent=v;
+ while(Date.now()-start<duration){
+  setReel(reel,randomSymbol());
+  await sleep(75*speed);
+ }
 
-  b.onclick=()=>{
-   if(!busy){
-    bet=v;
-    renderBets();
-   }
-  };
-
-  bets.appendChild(b);
- });
+ reel.classList.remove("spinning");
+ setReel(reel,finalSymbol);
+ stopSound();
 }
 
-function update(){
- document.getElementById('balance').textContent=
- balance.toLocaleString('en-US');
-}
- function payout(){
- let win=0;
+function checkWins(grid){
+ const lines=[
+  [5,6,7,8,9],
+  [0,1,2,3,4],
+  [10,11,12,13,14]
+ ];
 
- // احتساب الخطوط الأفقية الثلاثة من اليسار إلى اليمين
- for(let row=0;row<3;row++){
-  let line=[];
+ let total=0;
 
-  for(let col=0;col<5;col++){
-   line.push(
-    document.querySelectorAll('#reel'+col+' .symbol')[row].dataset.symbol
-   );
-  }
-
-  let target=line.find(x=>x!=='wild');
-
-  if(!target)target='grape';
+ lines.forEach(line=>{
+  const first=grid[line[0]];
+  if(first==="🌳")return;
 
   let count=0;
-
-  for(const id of line){
-   if(id===target||id==='wild')count++;
+  for(let i=0;i<line.length;i++){
+   if(grid[line[i]]===first)count++;
    else break;
   }
 
   if(count>=3){
-   const mult=count===5?20:count===4?5:2;
-   win+=bet*mult;
+   const multiplier=count===5?20:count===4?5:2;
+   total+=bet*multiplier;
   }
- }
+ });
 
- return win;
+ return total;
 }
-
-function tickSound(){
- if(!sound)return;
-
- try{
-  const ctx=new (window.AudioContext||window.webkitAudioContext)();
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-
-  osc.type='sine';
-  osc.frequency.value=520;
-  gain.gain.value=.035;
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start();
-  osc.stop(ctx.currentTime+.07);
-  osc.onended=()=>ctx.close();
- }catch(e){}
-}
-
-function spin(){
- if(busy)return;
+</script>
+async function spinGame(){
+ if(spinning)return;
 
  if(balance<bet){
-  document.getElementById('message').textContent=
-  'رصيدك غير كافٍ — احصل على المكافأة اليومية.';
+  message.textContent="رصيدك ما بيكفي للرهان!";
+  tone(180,0.3);
   return;
  }
 
- busy=true;
+ spinning=true;
+ spinBtn.disabled=true;
+ spinBtn.textContent="⏳ جاري الدوران...";
+ message.textContent="بالتوفيق! 🍀";
+
  balance-=bet;
- update();
+ updateBalance();
 
- document.getElementById('spin').disabled=true;
- document.getElementById('message').textContent='تدور البكرات...';
+ spinSound();
 
- const duration=fast?650:1250;
+ const grid=randomGrid();
 
- for(let c=0;c<5;c++){
-  const reel=document.getElementById('reel'+c);
-  reel.classList.add('spinning');
+ // تحريك البكرات مع توقف تدريجي حسب العمود
+ await Promise.all(
+  reels.map((reel,index)=>{
+   const column=index%5;
+   return animateReel(reel,grid[index],column);
+  })
+ );
 
-  const cells=[...reel.children];
-  let elapsed=0;
+ const prize=checkWins(grid);
 
-  const interval=setInterval(()=>{
-   cells.forEach(cell=>{
-    const s=pick();
-    cell.textContent=s.icon;
-    cell.dataset.symbol=s.id;
-   });
+ if(prize>0){
+  balance+=prize;
+  updateBalance();
 
-   tickSound();
-   elapsed+=90;
-  },90);
+  const big=prize>=bet*10;
+  message.textContent=big
+   ?"🎉 فوز كبير! ربحت "+prize+" نقطة!"
+   :"✨ مبروك! ربحت "+prize+" نقطة!";
+
+  document.querySelector(".slot-frame").classList.add("win");
+  winSound(big);
 
   setTimeout(()=>{
-   clearInterval(interval);
-   reel.classList.remove('spinning');
-  },duration+c*190);
+   document.querySelector(".slot-frame").classList.remove("win");
+  },2200);
+
+ }else{
+  message.textContent="حظ أوفر بالجولة القادمة ❤️";
  }
 
- setTimeout(()=>{
-  const win=payout();
-
-  balance+=win;
-  update();
-
-  document.getElementById('lastWin').textContent=win.toFixed(2);
-
-  document.getElementById('message').textContent=
-   win>0?'مبروك! ربحت '+win.toFixed(2)+' نقطة 🎉':
-   'حظ أوفر بالجولة القادمة';
-
-  busy=false;
-  document.getElementById('spin').disabled=false;
-
-  if(auto&&balance>=bet){
-   autoTimer=setTimeout(spin,650);
-  }else if(auto){
-   auto=false;
-   document.getElementById('autoBtn').textContent='⟳ تلقائي';
-  }
-
- },duration+5*190+100);
+ spinning=false;
+ spinBtn.disabled=false;
+ spinBtn.textContent="▶ ابدأ الدوران";
 }
 
-function toggleSpeed(){
- fast=!fast;
+spinBtn.addEventListener("click",spinGame);
 
- document.getElementById('speedBtn').textContent=
- fast?'⚡ سرعة سريعة':'⚡ سرعة عادية';
-}
-
-function toggleSound(){
- sound=!sound;
-
- document.getElementById('soundBtn').textContent=
- sound?'🔊 الصوت تشغيل':'🔇 الصوت إيقاف';
-}
-
-function toggleAuto(){
- auto=!auto;
-
- document.getElementById('autoBtn').textContent=
- auto?'■ إيقاف التلقائي':'⟳ تلقائي';
-
- if(auto&&!busy)spin();
- else if(!auto)clearTimeout(autoTimer);
-}
-
-function dailyBonus(){
- const key='goldenBetDailyBonus';
- const today=new Date().toDateString();
-
- if(localStorage.getItem(key)===today){
-  document.getElementById('message').textContent=
-  'استلمت مكافأتك اليومية بالفعل.';
-  return;
- }
-
- balance+=100;
- localStorage.setItem(key,today);
- update();
-
- document.getElementById('message').textContent=
- '🎁 تمت إضافة 100 نقطة مكافأة إلى رصيدك!';
-}
-
-function showInfo(){
- document.getElementById('message').textContent=
- 'GOLDEN BET — لعبة تجريبية بنقاط افتراضية محفوظة على هذا الجهاز.';
-}
-
-function clock(){
- document.getElementById('clock').textContent=
- new Date().toLocaleTimeString('ar',{
-  hour:'2-digit',
-  minute:'2-digit'
- });
-}
-
-renderReels();
-renderBets();
-update();
-clock();
-setInterval(clock,30000);
+updateBalance();
 
 </script>
+</div>
 </body>
 </html>
