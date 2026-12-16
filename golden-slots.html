@@ -7,178 +7,397 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
- background:radial-gradient(circle at top,#35260b,#080808 65%);
- color:#f7d778;
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 50% 20%,#19365b 0%,#09182e 48%,#030916 100%);
+ color:#f8df9b;
  font-family:Arial,sans-serif;
  text-align:center;
-}
-header{
- padding:22px 8px;
- font-size:27px;
- font-weight:bold;
- color:#ffd76b;
- text-shadow:0 0 15px #d89c23;
-}
-.balance{
- background:#17120a;
- border:1px solid #a87b24;
- border-radius:12px;
- padding:13px;
- margin:8px auto;
- width:90%;
- max-width:450px;
- font-size:19px;
-}
-.game{
- width:96%;
- max-width:540px;
- margin:15px auto;
  padding:12px;
- background:linear-gradient(145deg,#241a0a,#090909);
- border:2px solid #a77c25;
- border-radius:18px;
- box-shadow:0 0 25px #000;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:5px;
- direction:ltr;
+
+header{
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:1px;
+ padding:17px 5px;
+ color:#f8d77e;
+ text-shadow:0 0 15px #d69c36;
 }
-.reel{
- display:grid;
- grid-template-rows:repeat(3,1fr);
- gap:5px;
+
+.subtitle{
+ font-size:11px;
+ letter-spacing:4px;
+ color:#8daac8;
+ margin-top:-10px;
 }
-.cell{
- height:75px;
- display:flex;
- justify-content:center;
- align-items:center;
- font-size:36px;
- background:linear-gradient(#33270f,#100d08);
- border:1px solid #987022;
- border-radius:8px;
+
+.balance{
+ max-width:440px;
+ margin:18px auto;
+ padding:14px;
+ border:1px solid #c69a48;
+ border-radius:12px;
+ background:linear-gradient(120deg,#10294a,#07172b);
+ box-shadow:0 5px 20px #0008;
+ font-size:17px;
 }
-.cell.win{
- background:linear-gradient(#826019,#3c2908);
- box-shadow:0 0 15px #ffd700;
- border:2px solid #ffe18a;
+
+.balance strong{
+ color:#ffe09a;
+ font-size:23px;
+ margin-right:8px;
 }
-.spinning .cell{
- animation:roll .12s linear infinite;
+
+.machine{
+ max-width:540px;
+ margin:auto;
+ padding:12px;
+ border:3px solid #d5aa58;
+ border-radius:22px;
+ background:linear-gradient(145deg,#17375c,#07172d 65%,#102746);
+ box-shadow:
+ 0 0 0 4px #071326,
+ 0 0 25px #c28b3033,
+ inset 0 0 25px #0009;
 }
-@keyframes roll{
- 0%{transform:translateY(-5px);opacity:.6}
- 50%{transform:translateY(5px);opacity:1}
- 100%{transform:translateY(-5px);opacity:.6}
-}
-button{
- background:linear-gradient(135deg,#f9dc80,#b77b13);
- color:#211500;
- border:0;
- border-radius:9px;
- padding:12px 15px;
- margin:4px;
+
+.machine-title{
+ color:#f9d782;
  font-weight:bold;
- font-size:15px;
- cursor:pointer;
+ font-size:17px;
+ padding:8px;
 }
-button:disabled{opacity:.4}
-button.active{
- background:#fff0a8;
- box-shadow:0 0 12px #e6b83e;
+
+.reels{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:5px;
+ padding:8px;
+ direction:ltr;
+ border-radius:13px;
+ background:linear-gradient(145deg,#061226,#10294b);
+ border:2px solid #c89b48;
+ box-shadow:inset 0 0 20px #000;
 }
+
+.reel{
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+}
+
+.symbol{
+ height:clamp(65px,18vw,91px);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:9px;
+ background:linear-gradient(145deg,#f6e5bb,#c6a45e 45%,#7d5924);
+ border:2px solid #ffe6a2;
+ box-shadow:
+ inset 0 0 12px #fff8,
+ 0 2px 6px #0009;
+ transition:.2s;
+ overflow:hidden;
+}
+
+.symbol svg{
+ width:85%;
+ height:85%;
+ filter:drop-shadow(0 3px 3px #46300c88);
+}
+
+.symbol.winner{
+ border:3px solid #fff3ae;
+ box-shadow:0 0 18px #ffda64, inset 0 0 15px #fff;
+ animation:shine .7s infinite alternate;
+}
+
+@keyframes shine{
+ from{filter:brightness(1)}
+ to{filter:brightness(1.7)}
+}
+
+.reel.spinning .symbol{
+ filter:blur(2px);
+}
+
 .controls{
- margin:15px auto;
+ margin-top:17px;
 }
+
 .label{
- color:#e7c56d;
- margin:12px 0 5px;
+ color:#b8cce1;
+ font-size:13px;
+ margin:13px 0 8px;
 }
+
+button{
+ border:1px solid #e8c77d;
+ background:linear-gradient(145deg,#eacb83,#a8782e);
+ color:#15243a;
+ font-weight:bold;
+ border-radius:8px;
+ padding:11px 13px;
+ margin:3px;
+ cursor:pointer;
+ font-size:14px;
+ box-shadow:0 3px 8px #0006;
+}
+
+button.active{
+ background:linear-gradient(145deg,#fff1bc,#e6b951);
+ box-shadow:0 0 13px #f4cb70;
+ outline:2px solid #fff0b0;
+}
+
+button:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+}
+
+.spin-button{
+ width:75%;
+ max-width:280px;
+ padding:16px;
+ margin:18px auto 10px;
+ display:block;
+ font-size:22px;
+ border:2px solid #ffe9ae;
+ background:linear-gradient(135deg,#ffe9a8,#c38a30,#f6d17c);
+ box-shadow:0 0 20px #dba84266;
+}
+
 .result{
  min-height:35px;
- font-size:19px;
  margin:12px;
- color:#ffe49b;
+ font-size:18px;
+ color:#ffe3a0;
+ font-weight:bold;
 }
+
 .paytable{
- background:#17120a;
- border:1px solid #8e6825;
- border-radius:10px;
+ margin-top:17px;
  padding:12px;
- margin-top:15px;
- font-size:13px;
+ border:1px solid #a87c37;
+ border-radius:12px;
+ background:#081a30;
+ color:#d5e0ec;
  line-height:2;
+ font-size:13px;
+}
+
+.footer{
+ margin:18px;
+ color:#718aa6;
+ font-size:11px;
+}
+
+@media(max-width:370px){
+ body{padding:5px}
+ .machine{padding:5px}
+ .reels{gap:3px;padding:5px}
+ .symbol{height:61px}
+ button{padding:9px 9px;font-size:12px}
 }
 </style>
 </head>
 
 <body>
 
-<header>🌳 GOLDEN GROVE X1000</header>
+<header>GOLDEN GROVE X1000</header>
+<div class="subtitle">THE GOLDEN TREE</div>
 
 <div class="balance">
-رصيدك: <span id="balance">1000</span> نقطة
+رصيد النقاط
+<strong id="balance">1000</strong>
 </div>
 
-<div class="game">
+<div class="machine">
 
-<div class="grid" id="grid">
-</div>
+<div class="machine-title">✦ GOLDEN SLOTS ✦</div>
 
-<div class="label">قيمة الرهان</div>
-<div id="bets">
-<button onclick="setBet(3)">3</button>
-<button onclick="setBet(6)">6</button>
-<button onclick="setBet(10)">10</button>
-<button onclick="setBet(15)">15</button>
-<button onclick="setBet(30)">30</button>
-<button onclick="setBet(60)">60</button>
-<button onclick="setBet(100)">100</button>
-<button onclick="setBet(150)">150</button>
-</div>
-
-<div class="label">سرعة الدوران</div>
-<div>
-<button onclick="setSpeed('slow')" id="slow">بطيء</button>
-<button onclick="setSpeed('medium')" id="medium" class="active">وسط</button>
-<button onclick="setSpeed('fast')" id="fast">سريع</button>
+<div class="reels" id="reels">
 </div>
 
 <div class="controls">
-<button id="spin" onclick="spin()" style="font-size:21px;padding:15px 40px">
-🎰 دوران
-</button>
+
+<div class="label">قيمة الرهان</div>
+<div id="bets">
+<button class="active" data-bet="3">3</button>
+<button data-bet="6">6</button>
+<button data-bet="10">10</button>
+<button data-bet="15">15</button>
+<button data-bet="30">30</button>
+<button data-bet="60">60</button>
+<button data-bet="100">100</button>
+<button data-bet="150">150</button>
 </div>
+
+<div class="label">سرعة دوران البكرات</div>
+<div id="speeds">
+<button data-speed="slow">بطيء</button>
+<button class="active" data-speed="medium">وسط</button>
+<button data-speed="fast">سريع</button>
+</div>
+
+<button class="spin-button" id="spin">▶ دوران</button>
 
 <div class="result" id="result">حظاً سعيداً!</div>
 
+</div>
+
 <div class="paytable">
-<strong>🌳 جدول الجوائز</strong><br>
-🍒 كرز ×2 |
-🍋 ليمون ×3 |
-🍊 برتقال ×5 |
-🍇 عنب ×7 |
-🍉 بطيخ ×10 |
-🌳 الشجرة رمز Wild
+<strong>✦ جدول الرموز ✦</strong><br>
+🍒 كرز ×2 &nbsp; | &nbsp; 🍋 ليمون ×3<br>
+🍊 برتقال ×5 &nbsp; | &nbsp; 🍇 عنب ×7<br>
+🍉 بطيخ ×10 &nbsp; | &nbsp; 🌳 الشجرة Wild<br>
 <br>
-التركيبات الرابحة تحتاج 3 رموز متطابقة أو أكثر.
+<strong>الرموز المتطابقة المتجاورة من اليسار هي أساس الفوز.</strong>
 </div>
 
 </div>
+
+<div class="footer">GOLDEN BET • ENTERTAINMENT POINTS</div>
 
 <script>
-const symbols=[
- {icon:"🍒",pay:2},
- {icon:"🍋",pay:3},
- {icon:"🍊",pay:5},
- {icon:"🍇",pay:7},
- {icon:"🍉",pay:10},
- {icon:"🌳",pay:0}
-];
+const symbols=["cherry","lemon","orange","grapes","melon","tree"];
+
+const payouts={
+ cherry:2,
+ lemon:3,
+ orange:5,
+ grapes:7,
+ melon:10
+};
+
+const icons={
+ cherry:`
+ <svg viewBox="0 0 100 100">
+ <defs>
+ <radialGradient id="cr"><stop stop-color="#ffb0aa"/><stop offset="1" stop-color="#a60025"/></radialGradient>
+ </defs>
+ <path d="M49 40 Q38 5 30 9 M50 40 Q64 4 75 13" fill="none" stroke="#286b36" stroke-width="5"/>
+ <circle cx="34" cy="61" r="23" fill="url(#cr)" stroke="#79152a" stroke-width="3"/>
+ <circle cx="68" cy="65" r="22" fill="url(#cr)" stroke="#79152a" stroke-width="3"/>
+ <ellipse cx="27" cy="52" rx="6" ry="10" fill="#fff" opacity=".6"/>
+ <ellipse cx="61" cy="55" rx="6" ry="9" fill="#fff" opacity=".6"/>
+ </svg>`,
+
+ lemon:`
+ <svg viewBox="0 0 100 100">
+ <defs><radialGradient id="le"><stop stop-color="#fff5a0"/><stop offset="1" stop-color="#d89a00"/></radialGradient></defs>
+ <path d="M13 50 Q26 20 48 28 Q74 15 88 50 Q76 81 49 75 Q25 87 13 50Z" fill="url(#le)" stroke="#a56d00" stroke-width="3"/>
+ <path d="M49 29 Q53 17 65 15" fill="none" stroke="#38733c" stroke-width="5"/>
+ <path d="M29 43 Q36 35 44 38" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>
+ </svg>`,
+
+ orange:`
+ <svg viewBox="0 0 100 100">
+ <defs><radialGradient id="or"><stop stop-color="#ffd18a"/><stop offset="1" stop-color="#d85a00"/></radialGradient></defs>
+ <circle cx="50" cy="53" r="36" fill="url(#or)" stroke="#a44800" stroke-width="3"/>
+ <path d="M49 19 Q52 8 64 12 Q61 22 51 24" fill="#39803b"/>
+ <ellipse cx="36" cy="40" rx="8" ry="12" fill="#fff" opacity=".45"/>
+ </svg>`,
+
+ grapes:`
+ <svg viewBox="0 0 100 100">
+ <path d="M49 20 Q55 8 70 13" fill="none" stroke="#286b36" stroke-width="5"/>
+ <path d="M51 18 Q32 3 24 16 Q38 27 50 23" fill="#459348"/>
+ <g fill="#7036a7" stroke="#48216e" stroke-width="2">
+ <circle cx="38" cy="36" r="13"/><circle cx="60" cy="36" r="13"/>
+ <circle cx="28" cy="56" r="13"/><circle cx="50" cy="56" r="13"/><circle cx="72" cy="56" r="13"/>
+ <circle cx="40" cy="76" r="12"/><circle cx="60" cy="76" r="12"/>
+ </g>
+ <circle cx="34" cy="32" r="4" fill="#fff" opacity=".6"/>
+ </svg>`,
+
+ melon:`
+ <svg viewBox="0 0 100 100">
+ <path d="M13 67 Q50 -1 87 67 Q50 99 13 67Z" fill="#268f54" stroke="#145c35" stroke-width="3"/>
+ <path d="M23 67 Q50 17 77 67 Q50 87 23 67Z" fill="#f3a1a0" stroke="#fff0d4" stroke-width="5"/>
+ <g fill="#4a2531">
+ <ellipse cx="40" cy="59" rx="3" ry="6"/><ellipse cx="51" cy="49" rx="3" ry="6"/><ellipse cx="62" cy="60" rx="3" ry="6"/>
+ </g>
+ </svg>`,
+
+ tree:`
+ <svg viewBox="0 0 100 100">
+ <defs><radialGradient id="gold"><stop stop-color="#fff6ae"/><stop offset="1" stop-color="#bd8118"/></radialGradient></defs>
+ <path d="M45 88 L45 55 L55 55 L55 88Z" fill="#80501b" stroke="#51300e" stroke-width="2"/>
+ <g fill="url(#gold)" stroke="#9c6815" stroke-width="2">
+ <circle cx="50" cy="23" r="17"/>
+ <circle cx="33" cy="39" r="16"/>
+ <circle cx="67" cy="39" r="16"/>
+ <circle cx="50" cy="47" r="19"/>
+ </g>
+ <path d="M39 17 Q48 10 54 16" fill="none" stroke="#fff4b1" stroke-width="4"/>
+ <path d="M23 88 H77" stroke="#e9c66e" stroke-width="4" stroke-linecap="round"/>
+ </svg>`
+};
+
+const reels=document.getElementById("reels");
+const cells=[];
+
+for(let c=0;c<5;c++){
+ const reel=document.createElement("div");
+ reel.className="reel";
+
+ for(let r=0;r<3;r++){
+  const cell=document.createElement("div");
+  cell.className="symbol";
+  cell.id=`cell-${r}-${c}`;
+  reel.appendChild(cell);
+  cells.push(cell);
+ }
+ reels.appendChild(reel);
+}
+
+let board=Array.from({length:3},()=>Array(5).fill("cherry"));
+let balance=1000;
+let bet=3;
+let speed="medium";
+let spinning=false;
+
+function randomSymbol(){
+ return symbols[Math.floor(Math.random()*symbols.length)];
+}
+
+function drawBoard(){
+ for(let r=0;r<3;r++){
+  for(let c=0;c<5;c++){
+   const el=document.getElementById(`cell-${r}-${c}`);
+   el.innerHTML=icons[board[r][c]];
+   el.classList.remove("winner");
+  }
+ }
+}
+
+function updateBalance(){
+ document.getElementById("balance").textContent=balance;
+}
+
+document.querySelectorAll("[data-bet]").forEach(button=>{
+ button.onclick=()=>{
+  if(spinning)return;
+  bet=Number(button.dataset.bet);
+  document.querySelectorAll("[data-bet]").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+ };
+});
+
+document.querySelectorAll("[data-speed]").forEach(button=>{
+ button.onclick=()=>{
+  if(spinning)return;
+  speed=button.dataset.speed;
+  document.querySelectorAll("[data-speed]").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+ };
+});
 
 const paylines=[
  [1,1,1,1,1],
@@ -193,66 +412,9 @@ const paylines=[
  [0,1,1,1,2]
 ];
 
-let balance=1000;
-let bet=3;
-let speed="medium";
-let spinning=false;
-let board=[];
-
-const grid=document.getElementById("grid");
-
-function createGrid(){
- grid.innerHTML="";
- for(let c=0;c<5;c++){
-  const reel=document.createElement("div");
-  reel.className="reel";
-  for(let r=0;r<3;r++){
-   const cell=document.createElement("div");
-   cell.className="cell";
-   cell.id=`cell-${r}-${c}`;
-   reel.appendChild(cell);
-  }
-  grid.appendChild(reel);
- }
-}
-
-function randomSymbol(){
- return symbols[Math.floor(Math.random()*symbols.length)].icon;
-}
-
-function render(){
- for(let r=0;r<3;r++){
-  for(let c=0;c<5;c++){
-   const cell=document.getElementById(`cell-${r}-${c}`);
-   cell.textContent=board[r][c];
-   cell.classList.remove("win");
-  }
- }
-}
-
-function setBet(value){
- if(spinning)return;
- bet=value;
- document.querySelectorAll("#bets button").forEach(b=>{
-  b.classList.toggle("active",Number(b.textContent)===value);
- });
-}
-
-function setSpeed(value){
- if(spinning)return;
- speed=value;
- ["slow","medium","fast"].forEach(id=>{
-  document.getElementById(id).classList.toggle("active",id===value);
- });
-}
-
-function updateBalance(){
- document.getElementById("balance").textContent=balance;
-}
-
 function evaluate(){
  let total=0;
- let winningCells=[];
+ const wins=[];
 
  paylines.forEach(line=>{
   let target=null;
@@ -261,9 +423,8 @@ function evaluate(){
   for(let c=0;c<5;c++){
    const icon=board[line[c]][c];
 
-   if(icon==="🌳"){
-    if(target===null)count++;
-    else count++;
+   if(icon==="tree"){
+    count++;
    }else if(target===null){
     target=icon;
     count++;
@@ -274,35 +435,32 @@ function evaluate(){
    }
   }
 
-  if(count>=3 && target!==null){
-   const item=symbols.find(s=>s.icon===target);
-   const multiplier=item.pay*(count===3?1:count===4?3:8);
-   total+=bet*multiplier;
+  if(target && count>=3){
+   const multiplier=payouts[target];
+   const prize=bet*multiplier*(count===3?1:count===4?3:8);
+   total+=prize;
+
    for(let c=0;c<count;c++){
-    winningCells.push(`${line[c]}-${c}`);
+    wins.push(`${line[c]}-${c}`);
    }
   }
  });
 
- document.querySelectorAll(".cell").forEach(cell=>{
-  const parts=cell.id.split("-");
-  if(winningCells.includes(`${parts[1]}-${parts[2]}`)){
-   cell.classList.add("win");
-  }
+ wins.forEach(pos=>{
+  const [r,c]=pos.split("-");
+  document.getElementById(`cell-${r}-${c}`).classList.add("winner");
  });
 
  return total;
 }
 
-function sleep(ms){
- return new Promise(resolve=>setTimeout(resolve,ms));
-}
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 async function spin(){
  if(spinning)return;
 
  if(balance<bet){
-  document.getElementById("result").textContent="رصيدك غير كافٍ!";
+  document.getElementById("result").textContent="رصيد النقاط غير كافٍ";
   return;
  }
 
@@ -310,60 +468,58 @@ async function spin(){
  balance-=bet;
  updateBalance();
 
- document.getElementById("spin").disabled=true;
+ const spinButton=document.getElementById("spin");
+ spinButton.disabled=true;
+
  document.getElementById("result").textContent="تدور البكرات...";
 
  const duration={
-  slow:1100,
-  medium:650,
-  fast:350
+  slow:1500,
+  medium:950,
+  fast:500
  }[speed];
 
- const reels=document.querySelectorAll(".reel");
-
- board=Array.from({length:3},()=>Array(5).fill("🍒"));
-
- reels.forEach(reel=>reel.classList.add("spinning"));
+ const reelElements=document.querySelectorAll(".reel");
 
  for(let c=0;c<5;c++){
+  reelElements[c].classList.add("spinning");
+
   const start=Date.now();
+
   while(Date.now()-start<duration){
    for(let r=0;r<3;r++){
-    document.getElementById(`cell-${r}-${c}`).textContent=randomSymbol();
+    const el=document.getElementById(`cell-${r}-${c}`);
+    el.innerHTML=icons[randomSymbol()];
    }
-   await sleep(70);
+   await wait(65);
   }
 
   for(let r=0;r<3;r++){
    board[r][c]=randomSymbol();
-   document.getElementById(`cell-${r}-${c}`).textContent=board[r][c];
+   document.getElementById(`cell-${r}-${c}`).innerHTML=icons[board[r][c]];
   }
 
-  reels[c].classList.remove("spinning");
+  reelElements[c].classList.remove("spinning");
+  await wait(100);
  }
 
- const win=evaluate();
+ const prize=evaluate();
 
- if(win>0){
-  balance+=win;
-  document.getElementById("result").textContent=
-  `🎉 ربحت ${win} نقطة!`;
+ if(prize>0){
+  balance+=prize;
+  document.getElementById("result").textContent=`مبروك! ربحت ${prize} نقطة`;
  }else{
-  document.getElementById("result").textContent=
-  "حظ أوفر في الجولة القادمة!";
+  document.getElementById("result").textContent="حظ أوفر في الجولة القادمة";
  }
 
  updateBalance();
- document.getElementById("spin").disabled=false;
  spinning=false;
+ spinButton.disabled=false;
 }
 
-createGrid();
+document.getElementById("spin").onclick=spin;
 
-board=Array.from({length:3},()=>Array.from({length:5},randomSymbol));
-render();
-
-setBet(3);
+drawBoard();
 updateBalance();
 </script>
 
